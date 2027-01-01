@@ -172,18 +172,29 @@ const phrases = [
   "Mon énergie est ma force."
 ];
 
-document.getElementById("today").textContent =
-  new Date().toLocaleDateString("fr-FR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
+const todayElement = document.getElementById("today");
 
-document.getElementById("newQuote").addEventListener("click", () => {
-  const quote = phrases[
-    Math.floor(Math.random() * phrases.length)
-  ];
+if (todayElement) {
+  todayElement.textContent =
+    new Date().toLocaleDateString("fr-FR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+}
+
+const newQuoteButton = document.getElementById("newQuote");
+
+if (newQuoteButton) {
+  newQuoteButton.addEventListener("click", () => {
+    const quote = phrases[
+      Math.floor(Math.random() * phrases.length)
+    ];
+
+    document.getElementById("quote").textContent = quote;
+  });
+}
 
   document.getElementById("quote").textContent = quote;
 });
