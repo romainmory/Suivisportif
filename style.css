@@ -6,6 +6,8 @@
   --purple: #8555e8;
   --text: #ffffff;
   --muted: #aab6d5;
+  --field: #121b38;
+  --border: #35446c;
 }
 
 * {
@@ -18,9 +20,16 @@ body {
   color: var(--text);
   font-family: Arial, sans-serif;
   padding: 20px 16px 100px;
+  line-height: 1.5;
 }
 
-.topbar, .counters, .bottom-nav {
+main {
+  width: 100%;
+}
+
+.topbar,
+.counters,
+.bottom-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -35,7 +44,18 @@ body {
   color: #9c80ff;
 }
 
-.eyebrow, .date, small, .section-label {
+.topbar a {
+  text-decoration: none;
+  font-size: 25px;
+  background: var(--card);
+  border-radius: 50%;
+  padding: 10px;
+}
+
+.eyebrow,
+.date,
+small,
+.section-label {
   color: var(--muted);
 }
 
@@ -87,12 +107,23 @@ body {
   font-weight: bold;
 }
 
-.motivation-button, .counter button {
+.motivation-button,
+.counter button {
   border: none;
   cursor: pointer;
   background: transparent;
   color: white;
   padding: 8px 0;
+}
+
+.motivation-button {
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 15px;
 }
 
 .counters {
@@ -176,6 +207,138 @@ body {
   margin-top: 20px;
 }
 
+/* =================================
+   SUIVI JOURNALIER
+================================= */
+
+#dailyTrackingForm {
+  width: 100%;
+  margin-top: 20px;
+  padding: 20px 16px;
+  border: 1px solid rgba(140, 160, 220, 0.12);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+#dailyTrackingForm > label:first-child {
+  display: block;
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+#trackingIndicators h3 {
+  color: #bda9ff;
+  font-size: 18px;
+  margin: 30px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tracking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 23px;
+  padding: 15px;
+  border-radius: 14px;
+  background: rgba(13, 22, 49, 0.55);
+  border: 1px solid rgba(110, 135, 195, 0.13);
+}
+
+.tracking-field label {
+  font-size: 15px;
+  font-weight: bold;
+  color: #f0f2ff;
+}
+
+#dailyTrackingForm input[type="date"],
+#dailyTrackingForm select,
+#dailyTrackingForm textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--field);
+  color: white;
+  padding: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+#dailyTrackingForm select {
+  cursor: pointer;
+}
+
+#dailyTrackingForm input[type="date"]:focus,
+#dailyTrackingForm select:focus,
+#dailyTrackingForm textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(56, 120, 246, 0.15);
+}
+
+#dailyTrackingForm select option {
+  background: var(--field);
+  color: white;
+}
+
+#dailyTrackingForm textarea {
+  min-height: 75px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+#dailyTrackingForm textarea::placeholder {
+  color: #8492b5;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin: 15px 0 20px;
+  border-radius: 12px;
+  background: rgba(13, 22, 49, 0.55);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.checkbox-field input {
+  width: 21px;
+  height: 21px;
+  accent-color: var(--purple);
+  cursor: pointer;
+}
+
+#dailyTrackingForm button[type="submit"] {
+  margin-top: 15px;
+  min-height: 52px;
+  font-size: 16px;
+}
+
+#trackingMessage {
+  text-align: center;
+  font-size: 14px;
+  color: #a9e6c1;
+  margin-top: 15px;
+}
+
+#dailyTrackingForm button:active {
+  transform: scale(0.98);
+}
+
+body > main > p a {
+  color: #bda9ff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -206,9 +369,17 @@ body {
   color: #a88aff;
 }
 
+/* =================================
+   RESPONSIVE
+================================= */
+
 @media (min-width: 600px) {
   body {
     max-width: 520px;
     margin: auto;
+  }
+
+  #dailyTrackingForm {
+    padding: 24px;
   }
 }
