@@ -196,8 +196,7 @@ if (newQuoteButton) {
   });
 }
 
-  document.getElementById("quote").textContent = quote;
-});
+
 
 function afficherPage(page) {
   const contenu = {
@@ -261,11 +260,17 @@ function modifierCompteur(nom, elementId) {
     valeur + (valeur === "1" ? " jour" : " jours");
 }
 
-document.getElementById("editAlcohol").onclick = () =>
-  modifierCompteur("alcool", "alcoholDays");
+const editAlcoholButton = document.getElementById("editAlcohol");
+if (editAlcoholButton) {
+  editAlcoholButton.onclick = () =>
+    modifierCompteur("alcool", "alcoholDays");
+}
 
-document.getElementById("editCigarette").onclick = () =>
-  modifierCompteur("cigarette", "cigaretteDays");
+const editCigaretteButton = document.getElementById("editCigarette");
+if (editCigaretteButton) {
+  editCigaretteButton.onclick = () =>
+    modifierCompteur("cigarette", "cigaretteDays");
+}
 
 // Navigation vers la page d'accueil
 
