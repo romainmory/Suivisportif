@@ -93,3 +93,9 @@ document.getElementById("editCigarette").onclick = () =>
   modifierCompteur("cigarette", "cigaretteDays");
 
 // Navigation vers la page d'accueil
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
