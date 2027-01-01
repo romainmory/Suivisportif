@@ -274,3 +274,91 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js");
   });
 }
+
+
+
+// =====================================
+// FORMULAIRE DE SUIVI JOURNALIER
+// =====================================
+
+const trackingForm = document.getElementById("dailyTrackingForm");
+
+if (trackingForm) {
+  const dateInput = document.getElementById("trackingDate");
+
+  // Date du jour au format attendu par le formulaire
+  const aujourdHui = new Date();
+  const annee = aujourdHui.getFullYear();
+  const mois = String(aujourdHui.getMonth() + 1).padStart(2, "0");
+  const jour = String(aujourdHui.getDate()).padStart(2, "0");
+
+  if (dateInput && !dateInput.value) {
+    dateInput.value = `${annee}-${mois}-${jour}`;
+  }
+
+  // Récupération des valeurs du formulaire
+  trackingForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const formulaire = new FormData(trackingForm);
+
+    function note(nom) {
+      const valeur = formulaire.get(nom);
+      return valeur === null || valeur === "" ? "" : Number(valeur);
+    }
+
+    function commentaire(nom) {
+      return formulaire.get(nom) || "";
+    }
+
+    // Ordre exact des 25 colonnes de Google Sheets
+    const donnees = {
+      date: formulaire.get("date"),
+      valeurs: [
+        note("fatigue"),
+        commentaire("fatigueComment"),
+
+        note("sleep"),
+        commentaire("sleepComment"),
+
+        note("training"),
+        commentaire("trainingComment"),
+
+        note("breakfast"),
+        commentaire("breakfastComment"),
+
+        note("lunch"),
+        commentaire("lunchComment"),
+
+        note("snack"),
+        commentaire("snackComment"),
+
+        note("dinner"),
+        commentaire("dinnerComment"),
+
+        note("cravings"),
+        commentaire("cravingsComment"),
+
+        note("pain"),
+        commentaire("painComment"),
+
+        note("mood"),
+        commentaire("moodComment"),
+
+        note("motivation"),
+        commentaire("motivationComment"),
+
+        formulaire.get("menstruation") === "on",
+        formulaire.get("dayColor") || ""
+      ]
+    };
+
+    console.log("Données préparées pour Google Sheets :", donnees);
+
+    const message = document.getElementById("trackingMessage");
+    if (message) {
+      message.textContent =
+        "Test réussi : les réponses ont été préparées. Elles ne sont pas encore envoyées à Google Sheets.";
+    }
+  });
+}
