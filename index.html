@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111936">
+  <meta name="description" content="Mon accompagnement sportif personnel">
+  <title>SuiviSportif</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <header class="topbar">
+    <div>
+      <span class="eyebrow">TON ESPACE PERFORMANCE</span>
+      <h1>Suivi<span>Sportif</span></h1>
+    </div>
+    <div class="avatar">💪</div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <p class="date" id="today"></p>
+      <h2>Bonjour ! 👋</h2>
+      <p>Chaque jour est une nouvelle occasion de progresser.</p>
+    </section>
+
+    <section class="motivation card" id="motivation">
+      <div class="section-label">✨ ESPACE MOTIVATION</div>
+      <p id="quote">
+        La discipline est le pont entre tes objectifs et tes résultats.
+      </p>
+      <button id="newQuote" class="motivation-button">
+        Découvrir ma motivation ✨
+      </button>
+    </section>
+
+    <section class="counters">
+      <div class="counter card">
+        <span>🍷 Sans alcool</span>
+        <strong id="alcoholDays">0 jour</strong>
+        <button id="editAlcohol">Modifier ↗</button>
+      </div>
+      <div class="counter card">
+        <span>🚭 Sans cigarette</span>
+        <strong id="cigaretteDays">0 jour</strong>
+        <button id="editCigarette">Modifier ↗</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Mon espace sportif</h2>
+      <div class="menu-grid">
+        <button class="menu-card blue" data-page="suivi">
+          <span class="menu-icon">📋</span>
+          <strong>Suivi journalier</strong>
+          <small>Mes indicateurs du jour</small>
+        </button>
+
+        <button class="menu-card purple" data-page="calendrier">
+          <span class="menu-icon">📅</span>
+          <strong>Mon évolution</strong>
+          <small>Mon calendrier</small>
+        </button>
+
+        <button class="menu-card violet" data-page="repas">
+          <span class="menu-icon">🥗</span>
+          <strong>Mes repas</strong>
+          <small>Mon programme du jour</small>
+        </button>
+
+        <button class="menu-card blue" data-page="entrainement">
+          <span class="menu-icon">🏋️</span>
+          <strong>Entraînements</strong>
+          <small>Ma séance du jour</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="page card" id="page">
+      <h2>Bienvenue dans ton espace sportif</h2>
+      <p>Sélectionne une rubrique pour commencer.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="active" data-page="accueil">🏠<small>Accueil</small></button>
+    <button data-page="suivi">📋<small>Suivi</small></button>
+    <button data-page="calendrier">📅<small>Évolution</small></button>
+    <button data-page="repas">🥗<small>Repas</small></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
