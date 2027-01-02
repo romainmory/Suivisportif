@@ -307,8 +307,9 @@ if (trackingForm) {
 
     const formulaire = new FormData(trackingForm);
 
-    function note(nom) {
-      const valeur = formulaire.get(nom);
+const donnees = {
+  action: "saveSuivi",
+  date: formulaire.get("date"),
       return valeur === null || valeur === "" ? "" : Number(valeur);
     }
 
