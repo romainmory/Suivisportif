@@ -301,15 +301,15 @@ if (trackingForm) {
     dateInput.value = `${annee}-${mois}-${jour}`;
   }
 
+  
   // Récupération des valeurs du formulaire
   trackingForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const formulaire = new FormData(trackingForm);
 
-const donnees = {
-  action: "saveSuivi",
-  date: formulaire.get("date"),
+    function note(nom) {
+      const valeur = formulaire.get(nom);
       return valeur === null || valeur === "" ? "" : Number(valeur);
     }
 
@@ -317,43 +317,32 @@ const donnees = {
       return formulaire.get(nom) || "";
     }
 
-    // Ordre exact des 25 colonnes de Google Sheets
     const donnees = {
+      action: "saveSuivi",
       date: formulaire.get("date"),
       valeurs: [
         note("fatigue"),
         commentaire("fatigueComment"),
-
         note("sleep"),
         commentaire("sleepComment"),
-
         note("training"),
         commentaire("trainingComment"),
-
         note("breakfast"),
         commentaire("breakfastComment"),
-
         note("lunch"),
         commentaire("lunchComment"),
-
         note("snack"),
         commentaire("snackComment"),
-
         note("dinner"),
         commentaire("dinnerComment"),
-
         note("cravings"),
         commentaire("cravingsComment"),
-
         note("pain"),
         commentaire("painComment"),
-
         note("mood"),
         commentaire("moodComment"),
-
         note("motivation"),
         commentaire("motivationComment"),
-
         formulaire.get("menstruation") === "on",
         formulaire.get("dayColor") || ""
       ]
@@ -362,9 +351,11 @@ const donnees = {
     console.log("Données préparées pour Google Sheets :", donnees);
 
     const message = document.getElementById("trackingMessage");
+
     if (message) {
       message.textContent =
-        "Test réussi : les réponses ont été préparées. Elles ne sont pas encore envoyées à Google Sheets.";
+        "Données préparées correctement. Elles ne sont pas encore envoyées.";
     }
   });
 }
+
